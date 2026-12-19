@@ -1,0 +1,29 @@
+name = "stitchspy-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare D1 Database (replace placeholder after `wrangler d1 create stitchspy-db`)
+[[d1_databases]]
+binding = "DB"
+database_name = "stitchspy-db"
+database_id = "<YOUR_D1_DATABASE_ID>"
+
+# Cloudflare R2 Media Bucket (`wrangler r2 bucket create stitchspy-media`)
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "stitchspy-media"
+
+# Cloudflare KV Namespace (replace placeholder after `wrangler kv namespace create STITCHSPY_KV`)
+[[kv_namespaces]]
+binding = "KV"
+id = "<YOUR_KV_NAMESPACE_ID>"
+
+# Non-secret runtime configuration (secrets belong in `wrangler secret put` / gitignored `.dev.vars`)
+[vars]
+ALLOWED_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,https://stitchspy.pages.dev"
+UPDATE_FEED_URLS = ""
+
+# Daily auto-update discovery pipeline (drafts only, never auto-publishes)
+[triggers]
+crons = ["0 3 * * *"]

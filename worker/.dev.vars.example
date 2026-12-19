@@ -1,0 +1,6 @@
+# Copy this file to worker/.dev.vars for local wrangler dev (never commit .dev.vars)
+# Generate a strong random admin secret (at least 24 characters)
+ADMIN_API_KEY=
+
+# Optional comma-separated HTTPS JSON/RSS manufacturer release feed URLs for the daily cron job
+UPDATE_FEED_URLS=
